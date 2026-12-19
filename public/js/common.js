@@ -84,7 +84,7 @@ function renderHeader(user) {
   let links = link('/', 'Menu');
   if (user && user.role === 'student') links += link('/orders', 'My orders');
   if (user && user.role === 'admin') {
-    links = link('/admin/orders', 'Live orders') + link('/admin/menu', 'Manage menu') + link('/', 'Student menu');
+    links = link('/admin/orders', 'Live orders') + link('/admin/menu', 'Manage menu') + link('/admin/dashboard', 'Dashboard') + link('/', 'Student menu');
   }
   const account = user
     ? `<span class="header-btn user-name">${esc(user.name)}</span>

@@ -6,11 +6,12 @@ const { validateMenuItem, validateOrder, hasErrors } = require('../utils/validat
 const { formatItem, formatOrder } = require('../utils/format');
 const { requireRole } = require('../middleware/auth');
 const cancelOld = require('../utils/cancelOld');
+const { RANGES, startOf, buildReport } = require('../utils/report');
 
 const router = express.Router();
 router.use(requireRole('admin')); // A1: protects every route in this file
 
-router.use('/orders', cancelOld);
+router.use(['/orders', '/dashboard'], cancelOld);
 
 // A bad id in the address gives "not found" instead of a server error.
 router.param('id', (req, res, next, id) => {
@@ -73,6 +74,18 @@ router.get('/orders', async (req, res) => {
       rollNumber: o.user ? o.user.rollNumber : '',
     })).sort((a, b) => b.isLate - a.isLate || (a.isLate ? a.pickupTime.localeCompare(b.pickupTime) : 0)),
   });
+});
+
+// Dashboard: sales, orders and feedback for today, the last 7 days or all time
+router.get('/dashboard', async (req, res) => {
+  const range = Object.hasOwn(RANGES, req.query.range) ? req.query.range : 'today';
+  // The daily chart always needs 7 days, even when "today" is chosen.
+  const from = startOf(range === 'all' ? 'all' : 'week');
+  const orders = await Order.find({ createdAt: { $gte: from } })
+    .sort({ number: -1 })
+    .populate('user', 'name')
+    .lean();
+  res.json(buildReport(orders, range));
 });
 
 // Edit an order: change its items, quantities and pickup time until it is collected.

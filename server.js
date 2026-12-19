@@ -51,6 +51,7 @@ async function start() {
   app.get('/orders/:id', studentPage, page('order.html'));
   app.get('/admin', (req, res) => res.redirect('/admin/orders'));
   app.get('/admin/orders', adminPage, page('admin/orders.html'));
+  app.get('/admin/dashboard', adminPage, page('admin/dashboard.html'));
   app.get('/admin/menu', adminPage, page('admin/menu.html'));
   app.use((req, res) => res.status(404).sendFile(path.join(__dirname, 'views', '404.html')));
 

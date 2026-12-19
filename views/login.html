@@ -13,6 +13,7 @@
     <div class="ticket auth"><form class="ticket-part" id="login" novalidate>
         <h1>Log in</h1>
         <div class="banner" role="alert" hidden></div>
+        <div id="password-step">
         <div class="field">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" aria-describedby="email-error" autocomplete="email">
@@ -22,6 +23,11 @@
           <label for="password">Password</label>
           <input id="password" name="password" type="password" aria-describedby="password-error" autocomplete="current-password">
           <div class="error" id="password-error"></div>
+        </div>
+        </div>
+        <div class="field" id="otp-step" hidden>
+          <label for="code">6-digit code from your authenticator app</label>
+          <input id="code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
         </div>
         <button class="btn wide">Log in</button>
         <p style="margin-top: 16px">New here? <a id="switch" href="/signup">Create an account</a></p>
