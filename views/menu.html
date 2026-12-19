@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | CampusEats</title>
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="has-bar">
+  <header class="site-header" id="header"></header>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Order now, skip the queue</h1>
+      <label class="search"><span id="search-icon"></span><span class="sr-only">Search the menu</span>
+        <input id="search" type="search" placeholder="Search the menu" autocomplete="off"></label>
+    </div>
+  </section>
+  <main class="wrap layout">
+    <div>
+      <div class="chips" id="chips" role="group" aria-label="Category"></div>
+      <div class="menu-grid" id="menu"><p class="muted">Loading the menu...</p></div>
+    </div>
+    <aside class="side on-menu" id="cart" aria-label="Your order"></aside>
+  </main>
+  <a class="cart-bar" id="cart-bar" href="/cart" hidden></a>
+  <script src="/js/icons.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/cart.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

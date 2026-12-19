@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage menu | CampusEats</title>
+  <link rel="icon" href="/images/favicon.svg">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="header"></header>
+  <main class="wrap page">
+    <div class="page-head"><h1>Manage menu</h1><button class="btn" id="add">Add item</button></div>
+    <div class="banner" id="banner" role="alert" hidden></div>
+    <div class="table-box"><table>
+      <thead><tr><th>Item</th><th>Category</th><th class="num">Price</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5">Loading the menu...</td></tr></tbody>
+    </table></div>
+  </main>
+  <dialog id="item-dialog" aria-labelledby="form-title"><form novalidate>
+    <h2 id="form-title">Add item</h2>
+    <div class="banner" role="alert" hidden></div>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" aria-describedby="name-error" >
+          <div class="error" id="name-error"></div>
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" aria-describedby="category-error"><option value="">Choose a category</option></select>
+          <div class="error" id="category-error"></div>
+        </div>
+        <div class="field">
+          <label for="pricePkr">Price in PKR</label>
+          <input id="pricePkr" name="pricePkr" type="number" aria-describedby="pricePkr-error" step="1" inputmode="numeric">
+          <div class="error" id="pricePkr-error"></div>
+        </div>
+        <div class="field">
+          <label for="imageUrl">Image path or web address</label>
+          <input id="imageUrl" name="imageUrl" type="text" aria-describedby="imageUrl-error" placeholder="/images/chai.svg" list="images">
+          <div class="error" id="imageUrl-error"></div>
+        </div>
+    <datalist id="images"><option value="/images/shawarma.svg"><option value="/images/burger.svg"><option value="/images/fries.svg"><option value="/images/biryani.svg"><option value="/images/daal.svg"><option value="/images/samosa.svg"><option value="/images/chai.svg"><option value="/images/drink.svg"><option value="/images/coffee.svg"><option value="/images/gulab.svg"></datalist>
+    <div class="dialog-actions"><button type="button" class="btn outline" data-close>Cancel</button><button class="btn">Save item</button></div>
+  </form></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-name">
+    <h2 id="delete-name">Delete item?</h2>
+    <p>It leaves the menu. Past orders keep its name and price.</p>
+    <div class="dialog-actions"><button class="btn outline" data-close>Cancel</button><button class="btn danger" id="confirm-delete">Delete item</button></div>
+  </dialog>
+  <script src="/js/icons.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-menu.js"></script>
+</body>
+</html>
